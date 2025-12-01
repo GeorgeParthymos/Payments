@@ -12,8 +12,12 @@ builder.Services.AddDbContext<PaymentSystemDbContext>(opt =>
 {
     opt.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"));           //I am passing the ConnectionString from Configuration as an option to my service
 });
+builder.Services.AddCors();
 
 var app = builder.Build();
+
+//Adding middleware for CORS
+app.UseCors(x => x.AllowAnyHeader().AllowAnyMethod().WithOrigins("http://localhost:3000", "https://localhost:3000"));
 
 app.MapControllers();
 
